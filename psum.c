@@ -2,6 +2,9 @@
 *
 */
 
+#include <stdlib.h>
+#include <stdio.h>
+
 typedef struct Node {
     int val;
     struct Node *next;
@@ -16,7 +19,17 @@ typedef struct Task {
 
 //Thread thing
 void *worker(void *arg) {
+    //Variables
+    Task *task = arg;
+    
+    //Sum and count values
+    for (int i = task->lo; i < task->hi; i++) {
+        task->sum += task->data[i];
+        task->count++;
+    }
 
+    //Return proper data type
+    return NULL;
 }
 
 //Main
@@ -60,30 +73,32 @@ int main(int argc, char *argv[]) {
     Task *tasks = malloc(k * sizeof(Task));
     pthread_t *threads = malloc(k*sizeof(pthread_t));
     for (int i = 0; i < k; i++) {
-        //TODO thread thing
+        tasks[i].data = data;
+        tasks[i].lo = i*n/K;
+        tasks[i].hi = (i+1)*n/K;
+        tasks[i].count = 0;
+        tasks[i].sum = 0;
+        pthread_create(&threads[i], NULL, worker, &tasks[i]);
     }
 
-    //Create Tasks
-    taskList = malloc(sizeof(TNode));
-    Task t1;
-    t1
-    taskList.task
+    //Main waiting loop
     for (int i = 0; i < K; i++) {
-        //    
+        pthread_join(threads[i], NULL);
     }
 
-    //Main loop
+    //Print
+    int bigTot = 0;
+    printf("threads: %d\n", K);
     for (int i = 0; i < K; i++) {
-        
+        printf("thread %d: count %d sum %d\n", i, tasks[i].count, tasks[i].sum);
+        bigTot += tasks[i].sum;
     }
+    printf("total: %d", bigTot);
 
     //Free dynamic memory
-    while (list != NULL) {
-        lastNode = list;
-        list = list->next;
-        free(lastNode);
-    }
-    //TODO task memory
+    free(data);
+    free(threads);
+    free(tasks);
 
     //Return after cleanup with no errors
     return 0;

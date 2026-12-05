@@ -37,7 +37,12 @@ void *worker(void *arg) {
     return NULL;
 }
 
-//Main
+/**
+* Main function
+* @param argc Integer number of command line arguments
+* @param argv_ptr Array of character strings that are command line arguments
+* @return Integer 0 for no errors, error code otherwise
+*/
 int main(int argc, char *argv[]) {
     //Variables
     int K;                  //Number of threads

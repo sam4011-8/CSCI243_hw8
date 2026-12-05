@@ -1,0 +1,23 @@
+commit 948522dc0c7600ccfb5b62675089a61c433d574e
+Author: Seth McUmber <sam4011@g.rit.edu>
+Date:   Fri Dec 4 21:40:41 2026 -0500
+
+    Added remaining comments.
+
+commit e7fcab66ce203ec84d43d4bf48434cf186bbf0f6
+Author: Seth McUmber <sam4011@g.rit.edu>
+Date:   Fri Dec 4 21:38:22 2026 -0500
+
+    Removed unused Node struct. Fixed improper type comparisons
+
+commit 66790cfaf24c3569d4ac9c73a648bf07f41dedbc
+Author: Seth McUmber <sam4011@g.rit.edu>
+Date:   Fri Dec 4 21:18:24 2026 -0500
+
+    Completed initial full implementation
+
+commit 690b3932c96706b4b8c0f278cb6bb0cda0e368e1
+Author: Seth McUmber <sam4011@g.rit.edu>
+Date:   Fri Dec 4 20:06:18 2026 -0500
+
+    Baseline: read integers and a serial sum

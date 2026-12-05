@@ -1,15 +1,16 @@
 /**
+* @file psum.c
+* @brief This file creates multiple threads to concurrently sum read in numbers
 *
+* @author Seth McUmber <sam4011@g.rit.edu>
+* @course CSCI-243 Homework 8
 */
 
 #include <stdlib.h>
 #include <stdio.h>
+#include <pthread.h>
 
-typedef struct Node {
-    int val;
-    struct Node *next;
-} Node;
-
+//Task struct for holding data used by threads
 typedef struct Task {
     const long *data;
     size_t lo, hi;      // half-open range [lo, hi)
@@ -17,13 +18,17 @@ typedef struct Task {
     long sum;           // result
 } Task;
 
-//Thread thing
+/**
+* This function performs a summation on a set of number
+* @param arg_ptr Pointer to a Task struct that holds this function's data
+* @return NULL value as no information is required to be returned
+*/
 void *worker(void *arg) {
     //Variables
     Task *task = arg;
     
     //Sum and count values
-    for (int i = task->lo; i < task->hi; i++) {
+    for (int i = task->lo; (size_t) i < task->hi; i++) {
         task->sum += task->data[i];
         task->count++;
     }
@@ -49,10 +54,10 @@ int main(int argc, char *argv[]) {
     }
     
     //Clamp K to 1 if under
-    if (argv[1] < 1) {
+    if (strtol(argv[1],NULL,10) < 1) {
         K = 1;
     } else {
-        K = argv[1];
+        K = strtol(argv[1], NULL, 10);
     }
 
     //Initializing loop
@@ -70,9 +75,9 @@ int main(int argc, char *argv[]) {
     }
 
     //Tasks
-    Task *tasks = malloc(k * sizeof(Task));
-    pthread_t *threads = malloc(k*sizeof(pthread_t));
-    for (int i = 0; i < k; i++) {
+    Task *tasks = malloc(K * sizeof(Task));
+    pthread_t *threads = malloc(K*sizeof(pthread_t));
+    for (int i = 0; i < K; i++) {
         tasks[i].data = data;
         tasks[i].lo = i*n/K;
         tasks[i].hi = (i+1)*n/K;
@@ -90,7 +95,7 @@ int main(int argc, char *argv[]) {
     int bigTot = 0;
     printf("threads: %d\n", K);
     for (int i = 0; i < K; i++) {
-        printf("thread %d: count %d sum %d\n", i, tasks[i].count, tasks[i].sum);
+        printf("thread %d: count %d sum %li\n", i, (int) tasks[i].count, tasks[i].sum);
         bigTot += tasks[i].sum;
     }
     printf("total: %d", bigTot);

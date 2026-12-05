@@ -20,7 +20,7 @@ typedef struct Task {
 
 /**
 * This function performs a summation on a set of number
-* @param arg_ptr Pointer to a Task struct that holds this function's data
+* @param arg Pointer to a Task struct that holds this function's data
 * @return NULL value as no information is required to be returned
 */
 void *worker(void *arg) {
@@ -40,7 +40,7 @@ void *worker(void *arg) {
 /**
 * Main function
 * @param argc Integer number of command line arguments
-* @param argv_ptr Array of character strings that are command line arguments
+* @param argv Array of character strings that are command line arguments
 * @return Integer 0 for no errors, error code otherwise
 */
 int main(int argc, char *argv[]) {
